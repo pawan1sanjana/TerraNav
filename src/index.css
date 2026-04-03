@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui;
+}
+
+/* ═══════════════════════════════════════════
+   LEAFLET OVERRIDES
+═══════════════════════════════════════════ */
+.leaflet-popup-content-wrapper {
+  border-radius: 10px !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15) !important;
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  background-color: #ffffff !important;
+  color: #111827 !important;
+}
+
+.leaflet-popup-tip {
+  box-shadow: none !important;
+  background-color: #ffffff !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .leaflet-popup-content-wrapper {
+    background-color: #111827 !important;
+    color: #f3f4f6 !important;
+    border-color: #1f2937 !important;
+  }
+  .leaflet-popup-tip {
+    background-color: #111827 !important;
+  }
+}
+
+.leaflet-control-zoom {
+  border: none !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+.leaflet-control-zoom a {
+  border: none !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+  width: 36px !important;
+  height: 36px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: #ffffff !important;
+  color: #4b5563 !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #f3f4f6 !important;
+  color: #111827 !important;
+}
+
+.leaflet-control-scale-line {
+  font-size: 10px !important;
+  border-radius: 4px !important;
+  padding: 2px 6px !important;
+  background-color: rgba(255, 255, 255, 0.8) !important;
+  border-color: #d1d5db !important;
+  color: #374151 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .leaflet-control-zoom a {
+    background-color: #1f2937 !important;
+    color: #9ca3af !important;
+    border-color: #374151 !important;
+  }
+  .leaflet-control-zoom a:hover {
+    background-color: #374151 !important;
+    color: #f3f4f6 !important;
+  }
+  .leaflet-control-scale-line {
+    background-color: rgba(17, 24, 39, 0.8) !important;
+    border-color: #4b5563 !important;
+    color: #9ca3af !important;
+  }
+}
+
+.leaflet-control-attribution {
+  display: none !important;
+}
+
+/* ═══════════════════════════════════════════
+   ROOT / BASE RESET
+═══════════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  height: -webkit-fill-available;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  height: 100%;
+  height: -webkit-fill-available;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+#root {
+  height: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: fixed;
+  inset: 0;
+}
+
+/* ═══════════════════════════════════════════
+   TOUCH TARGETS  
+   Only enforce min-size on interactive elements
+   that are NOT icon-only layout components
+═══════════════════════════════════════════ */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* ═══════════════════════════════════════════
+   CUSTOM SCROLLBAR
+═══════════════════════════════════════════ */
+.custom-scrollbar {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #374151 transparent;
+}
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
+}
+
+/* ═══════════════════════════════════════════
+   MOBILE — LEAFLET CONTROL POSITIONS
+   Shift controls up above the bottom nav bar
+═══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .leaflet-bottom.leaflet-right {
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .leaflet-bottom.leaflet-left {
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   SAFE AREA HELPERS
+═══════════════════════════════════════════ */
+.safe-top    { padding-top:    env(safe-area-inset-top, 0px); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.safe-left   { padding-left:   env(safe-area-inset-left, 0px); }
+.safe-right  { padding-right:  env(safe-area-inset-right, 0px); }
+
+/* ═══════════════════════════════════════════
+   POINTER: COARSE — larger tap targets for leaflet markers
+═══════════════════════════════════════════ */
+@media (pointer: coarse) {
+  .leaflet-marker-icon {
+    touch-action: none;
+  }
+}

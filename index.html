@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- Viewport: viewport-fit=cover for notched phones, no user scaling -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1.0" />
+
+    <!-- PWA / App meta -->
+    <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="TerraNav" />
+
+    <!-- SEO -->
+    <meta name="description" content="Advanced GPS mapping system — drop pins, build routes, measure distances, and explore offline maps." />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="TerraNav Pro — GPS Mapping" />
+    <meta property="og:description" content="Advanced GPS mapping with offline tile support." />
+    <meta property="og:type" content="website" />
+
+    <!-- Manifest -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Icon -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230b1220'/%3E%3Cmask id='m'%3E%3Crect width='100' height='100' rx='24' fill='white'/%3E%3C/mask%3E%3Cg mask='url(%23m)'%3E%3Crect width='100' height='60' fill='%2378C6EF'/%3E%3Cpath d='M0 60 Q25 45 50 55 T100 50 V100 H0 Z' fill='%234B8D36'/%3E%3Cpath d='M0 75 Q30 65 60 85 T100 70 V100 H0 Z' fill='%232E5C1B'/%3E%3Cpath d='M42 42 Q50 60 70 65 T90 85' fill='none' stroke='%23F58220' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M85 85 L95 85 L90 95 Z' fill='%23F58220'/%3E%3Cg transform='translate(42, 28)'%3E%3Cpath d='M0 14 L-4 5 A8 8 0 1 1 4 5 Z' fill='white'/%3E%3Ccircle r='3' fill='%232E5C1B'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" />
+ 
+    <!-- Apple touch icon fallback -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230b1220'/%3E%3Cmask id='m'%3E%3Crect width='100' height='100' rx='24' fill='white'/%3E%3C/mask%3E%3Cg mask='url(%23m)'%3E%3Crect width='100' height='60' fill='%2378C6EF'/%3E%3Cpath d='M0 60 Q25 45 50 55 T100 50 V100 H0 Z' fill='%234B8D36'/%3E%3Cpath d='M0 75 Q30 65 60 85 T100 70 V100 H0 Z' fill='%232E5C1B'/%3E%3Cpath d='M42 42 Q50 60 70 65 T90 85' fill='none' stroke='%23F58220' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M85 85 L95 85 L90 95 Z' fill='%23F58220'/%3E%3Cg transform='translate(42, 28)'%3E%3Cpath d='M0 14 L-4 5 A8 8 0 1 1 4 5 Z' fill='white'/%3E%3Ccircle r='3' fill='%232E5C1B'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" />
+
+    <!-- Leaflet CSS (CDN for reliability on all devices) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+    <title>TerraNav Pro — GPS Mapping</title>
+
+    <!-- Critical inline styles: prevent flash of white on iOS -->
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        overscroll-behavior: none;
+      }
+      /* Prevent horizontal scroll on all devices */
+      body { overflow: hidden; }
+      /* Prevent double-tap zoom on iOS */
+      * { touch-action: manipulation; }
+    </style>
+
+    <!-- Service Worker registration (before JS bundle loads) -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('/sw.js').catch(function() {});
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

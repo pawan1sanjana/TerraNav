@@ -1,0 +1,30 @@
+{
+  "name": "TERRANAV GPS TEA MAPPING",
+  "short_name": "TerraNav",
+  "description": "Professional GIS and mapping solution for tea plantations and field survey. Offline-first GPS tracking.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0ea5e9",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["navigation", "productivity", "utilities"],
+  "shortcuts": [
+    { "name": "Start Tracking", "url": "/?action=track", "icons": [{ "src": "/logo.png", "sizes": "192x192" }] },
+    { "name": "My Records", "url": "/?tab=records", "icons": [{ "src": "/logo.png", "sizes": "192x192" }] }
+  ],
+  "prefer_related_applications": false
+}
