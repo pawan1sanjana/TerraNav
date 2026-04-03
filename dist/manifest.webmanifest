@@ -1,7 +1,7 @@
 {
-  "name": "TerraNav Pro — GPS Mapping",
+  "name": "TERRANAV GPS TEA MAPPING",
   "short_name": "TerraNav",
-  "description": "Advanced GPS mapping system with offline support",
+  "description": "Professional GIS and mapping solution for tea plantations and field survey. Offline-first GPS tracking.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0b1220",
@@ -9,12 +9,22 @@
   "orientation": "any",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M32 12a16 16 0 0 0-16 16c0 11 16 24 16 24s16-13 16-24A16 16 0 0 0 32 12zm0 22a6 6 0 1 1 0-12 6 6 0 0 1 0 12z' fill='%230ea5e9'/%3E%3C/svg%3E",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ],
-  "categories": ["navigation", "utilities"],
+  "categories": ["navigation", "productivity", "utilities"],
+  "shortcuts": [
+    { "name": "Start Tracking", "url": "/?action=track", "icons": [{ "src": "/logo.png", "sizes": "192x192" }] },
+    { "name": "My Records", "url": "/?tab=records", "icons": [{ "src": "/logo.png", "sizes": "192x192" }] }
+  ],
   "prefer_related_applications": false
 }

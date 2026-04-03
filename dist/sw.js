@@ -9,7 +9,7 @@ self.addEventListener('install', (e) => {
   self.skipWaiting();
   e.waitUntil(
     caches.open(APP_CACHE).then((cache) =>
-      cache.addAll(['/', '/index.html'])
+      cache.addAll(['/', '/index.html', '/logo.png', '/manifest.webmanifest'])
     )
   );
 });
